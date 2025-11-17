@@ -8,9 +8,13 @@
 	import { AlertCircle } from 'lucide-svelte';
 
 	let reverse = false;
-	let octal = 0o766;
+	let octal = $state(0o766);
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 </script>
 
 <svelte:head>
@@ -24,7 +28,7 @@
 		type="text"
 		placeholder={t('tools.encodings.linuxpermissions.octal')}
 		value={`${octal.toString(8).padStart(4, '0')}`}
-		on:keyup={(e) => {
+		onkeyup={(e) => {
 			octal = Number.parseInt(e.currentTarget.value, 8);
 		}}
 	/>
@@ -43,26 +47,26 @@
 		<thead>
 			<tr>
 				<th colspan={3}>Flags</th>
-				<th />
+				<th></th>
 				<th colspan={3}>User</th>
-				<th />
+				<th></th>
 				<th colspan={3}>Group</th>
-				<th />
+				<th></th>
 				<th colspan={3}>Other</th>
 			</tr>
 			<tr>
 				<th title="Set UID">U</th>
 				<th title="Set GID">G</th>
 				<th title="Sticky">S</th>
-				<th />
+				<th></th>
 				<th title="Read">R</th>
 				<th title="Write">W</th>
 				<th title="Execute">X</th>
-				<th />
+				<th></th>
 				<th title="Read">R</th>
 				<th title="Write">W</th>
 				<th title="Execute">X</th>
-				<th />
+				<th></th>
 				<th title="Read">R</th>
 				<th title="Write">W</th>
 				<th title="Execute">X</th>
@@ -74,7 +78,7 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 11) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 11;
 						}}
 					/></td
@@ -83,7 +87,7 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 10) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 10;
 						}}
 					/></td
@@ -92,17 +96,17 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 9) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 9;
 						}}
 					/></td
 				>
-				<td />
+				<td></td>
 				<td
 					><input
 						type="checkbox"
 						checked={((octal >> 8) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 8;
 						}}
 					/></td
@@ -111,7 +115,7 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 7) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 7;
 						}}
 					/></td
@@ -120,17 +124,17 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 6) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 6;
 						}}
 					/></td
 				>
-				<td />
+				<td></td>
 				<td
 					><input
 						type="checkbox"
 						checked={((octal >> 5) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 5;
 						}}
 					/></td
@@ -139,7 +143,7 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 4) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 4;
 						}}
 					/></td
@@ -148,17 +152,17 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 3) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 3;
 						}}
 					/></td
 				>
-				<td />
+				<td></td>
 				<td
 					><input
 						type="checkbox"
 						checked={((octal >> 2) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 2;
 						}}
 					/></td
@@ -167,7 +171,7 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 1) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 1;
 						}}
 					/></td
@@ -176,7 +180,7 @@
 					><input
 						type="checkbox"
 						checked={((octal >> 0) & 0b1) == 1}
-						on:change={() => {
+						onchange={() => {
 							octal ^= 0b1 << 0;
 						}}
 					/></td
@@ -191,7 +195,7 @@
 		type="text"
 		placeholder={t('tools.encodings.linuxpermissions.umask')}
 		value={`0${((octal ^ 0b000111111111) & 0b000111111111).toString(8).padStart(3, '0')}`}
-		on:keyup={(e) => {
+		onkeyup={(e) => {
 			octal = (Number.parseInt(e.currentTarget.value, 8) ^ 0b000111111111) & 0b000111111111;
 		}}
 	/>

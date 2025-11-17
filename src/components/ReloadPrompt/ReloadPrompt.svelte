@@ -21,7 +21,7 @@
 		offlineReady.set(false);
 		needRefresh.set(false);
 	};
-	$: toast = $offlineReady || $needRefresh;
+	let toast = $derived($offlineReady || $needRefresh);
 
 	const { t } = $i18n;
 </script>
@@ -41,12 +41,12 @@
 			{/if}
 		</div>
 		{#if $needRefresh}
-			<button on:click={() => updateServiceWorker(true)}>
+			<button onclick={() => updateServiceWorker(true)}>
 				<RefreshCw />
 				{t('pwa.updateNow')}
 			</button>
 		{/if}
-		<button on:click={close} title={t('generic.close')}>
+		<button onclick={close} title={t('generic.close')}>
 			<X />
 		</button>
 	</div>

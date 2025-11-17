@@ -1,17 +1,19 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import { t } from 'i18next';
 	import ToolFrame from '../../../../components/ToolFrame/ToolFrame.svelte';
 	import type { PageData } from './$types';
 	import { Buffer } from 'buffer/';
 	import { AlertCircle } from 'lucide-svelte';
 
-	let reverse = false;
-	let component = false;
-	let input = 'Hello, World 👋';
-	let output = '';
-	let malformed = false;
+	let reverse = $state(false);
+	let component = $state(false);
+	let input = $state('Hello, World 👋');
+	let output = $state('');
+	let malformed = $state(false);
 
-	$: {
+	run(() => {
 		if (!reverse) {
 			output = component ? encodeURIComponent(input) : encodeURI(input);
 			malformed = false;
@@ -24,9 +26,13 @@
 				malformed = true;
 			}
 		}
+	});
+
+	interface Props {
+		data: PageData;
 	}
 
-	export let data: PageData;
+	let { data }: Props = $props();
 </script>
 
 <svelte:head>
@@ -43,17 +49,17 @@
 	<textarea
 		id="input"
 		bind:value={input}
-		on:keydown={() => {
+		onkeydown={() => {
 			reverse = false;
 		}}
-	/><br />
+	></textarea><br />
 	<label for="component"
 		>{t('tools.encodings.urlencode.isComponent')}
 		<input
 			type="checkbox"
 			id="component"
 			checked={component}
-			on:change={() => {
+			onchange={() => {
 				component = !component;
 			}}
 		/></label
@@ -62,10 +68,10 @@
 	<textarea
 		id="output"
 		bind:value={output}
-		on:keydown={() => {
+		onkeydown={() => {
 			reverse = true;
 		}}
-	/>
+	></textarea>
 </ToolFrame>
 
 <style lang="scss">

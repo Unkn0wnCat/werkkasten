@@ -6,7 +6,11 @@
 	let { t, changeLanguage, language } = $i18n;
 	const { theme } = $settings;
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 </script>
 
 <svelte:head>
@@ -19,7 +23,7 @@
 	<label for="language">{t('settings.language')}</label>
 	<select
 		id="language"
-		on:input={(e) => {
+		oninput={(e) => {
 			changeLanguage(e.currentTarget.value);
 		}}
 	>
@@ -30,7 +34,7 @@
 	<label for="theme">{t('settings.theme')}</label>
 	<select
 		id="theme"
-		on:input={(e) => {
+		oninput={(e) => {
 			if (
 				e.currentTarget.value !== 'auto' &&
 				e.currentTarget.value !== 'light' &&

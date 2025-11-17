@@ -1,14 +1,16 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import { t } from 'i18next';
 	import ToolFrame from '../../../../components/ToolFrame/ToolFrame.svelte';
 	import type { PageData } from './$types';
 	import { Buffer } from 'buffer/';
 
-	let reverse = false;
-	let input = 'Hello World';
-	let output = '';
+	let reverse = $state(false);
+	let input = $state('Hello World');
+	let output = $state('');
 
-	$: {
+	run(() => {
 		if (!reverse) {
 			const buf = Buffer.from(input, 'utf-8');
 			output = buf.toString('base64');
@@ -17,9 +19,13 @@
 			const buf = Buffer.from(output, 'base64');
 			input = buf.toString('utf-8');
 		}
+	});
+
+	interface Props {
+		data: PageData;
 	}
 
-	export let data: PageData;
+	let { data }: Props = $props();
 </script>
 
 <svelte:head>
@@ -31,18 +37,18 @@
 	<textarea
 		id="input"
 		bind:value={input}
-		on:keydown={() => {
+		onkeydown={() => {
 			reverse = false;
 		}}
-	/><br />
+	></textarea><br />
 	<label for="output">{t('tools.encodings.base64.base64')}</label>
 	<textarea
 		id="output"
 		bind:value={output}
-		on:keydown={() => {
+		onkeydown={() => {
 			reverse = true;
 		}}
-	/>
+	></textarea>
 </ToolFrame>
 
 <style lang="scss">

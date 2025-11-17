@@ -3,9 +3,13 @@
 	import ToolFrame from '../../../../components/ToolFrame/ToolFrame.svelte';
 	import type { PageData } from './$types';
 
-	let number = 420;
+	let number = $state(420);
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 </script>
 
 <svelte:head>
@@ -20,7 +24,7 @@
 		inputmode="numeric"
 		placeholder={t('tools.numbers.base.10')}
 		value={number.toString(10)}
-		on:input={(e) => {
+		oninput={(e) => {
 			const newNum = Number.parseInt(e.currentTarget.value || '0', 10);
 			if (!isNaN(newNum) && (newNum === 0 || newNum)) number = newNum;
 			e.currentTarget.value = number.toString(10);
@@ -33,7 +37,7 @@
 		type={'text'}
 		placeholder={t('tools.numbers.base.16')}
 		value={number.toString(16)}
-		on:input={(e) => {
+		oninput={(e) => {
 			number = Number.parseInt(e.currentTarget.value || '0', 16);
 			e.currentTarget.value = number.toString(16);
 		}}
@@ -46,7 +50,7 @@
 		inputmode="numeric"
 		placeholder={t('tools.numbers.base.8')}
 		value={number.toString(8)}
-		on:input={(e) => {
+		oninput={(e) => {
 			number = Number.parseInt(e.currentTarget.value || '0', 8);
 			e.currentTarget.value = number.toString(8);
 		}}
@@ -59,7 +63,7 @@
 		inputmode="numeric"
 		placeholder={t('tools.numbers.base.2')}
 		value={number.toString(2)}
-		on:input={(e) => {
+		oninput={(e) => {
 			number = Number.parseInt(e.currentTarget.value || '0', 2);
 			e.currentTarget.value = number.toString(2);
 		}}
