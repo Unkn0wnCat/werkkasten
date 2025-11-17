@@ -1,21 +1,23 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import { t } from 'i18next';
 	import ToolFrame from '../../../../components/ToolFrame/ToolFrame.svelte';
 	import type { PageData } from './$types';
 	import { X } from 'lucide-svelte';
 
-	let octet1 = 192;
-	let octet2 = 168;
-	let octet3 = 1;
-	let octet4 = 1;
-	let subnet = 24;
-	let error = false;
+	let octet1 = $state(192);
+	let octet2 = $state(168);
+	let octet3 = $state(1);
+	let octet4 = $state(1);
+	let subnet = $state(24);
+	let error = $state(false);
 
-	let address = 0;
-	let peerNet = false;
-	let subnetBinary = NaN;
-	let firstAddr = NaN;
-	let lastAddr = NaN;
+	let address = $state(0);
+	let peerNet = $state(false);
+	let subnetBinary = $state(NaN);
+	let firstAddr = $state(NaN);
+	let lastAddr = $state(NaN);
 
 	const intToIPv4String = (ip: number): string => {
 		let out = '';
@@ -31,7 +33,7 @@
 		return out.substring(0, out.length - 1);
 	};
 
-	$: {
+	run(() => {
 		(() => {
 			error = false;
 			if (
@@ -86,9 +88,9 @@
 				}
 			}
 		})();
-	}
+	});
 
-	let inputs: HTMLInputElement[] = [];
+	let inputs: HTMLInputElement[] = $state([]);
 	let justAutoJumped = false;
 
 	const handleInput = (i: number) => {
@@ -169,7 +171,11 @@
 		};
 	};
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 </script>
 
 <svelte:head>
@@ -186,12 +192,12 @@
 				inputMode={'numeric'}
 				type="text"
 				value={octet1 || ''}
-				on:input={(e) => {
+				oninput={(e) => {
 					octet1 = Number.parseInt(e.currentTarget.value, 10);
 					handlePostInput(0)();
 				}}
 				bind:this={inputs[0]}
-				on:keydown={handleInput(0)}
+				onkeydown={handleInput(0)}
 			/>
 			<span>.</span>
 			<input
@@ -200,12 +206,12 @@
 				inputMode={'numeric'}
 				type="text"
 				value={octet2 || ''}
-				on:input={(e) => {
+				oninput={(e) => {
 					octet2 = Number.parseInt(e.currentTarget.value, 10);
 					handlePostInput(1)();
 				}}
 				bind:this={inputs[1]}
-				on:keydown={handleInput(1)}
+				onkeydown={handleInput(1)}
 			/>
 			<span>.</span>
 			<input
@@ -214,12 +220,12 @@
 				inputMode={'numeric'}
 				type="text"
 				value={octet3 || ''}
-				on:input={(e) => {
+				oninput={(e) => {
 					octet3 = Number.parseInt(e.currentTarget.value, 10);
 					handlePostInput(2)();
 				}}
 				bind:this={inputs[2]}
-				on:keydown={handleInput(2)}
+				onkeydown={handleInput(2)}
 			/>
 			<span>.</span>
 			<input
@@ -228,12 +234,12 @@
 				inputMode={'numeric'}
 				type="text"
 				value={octet4 || ''}
-				on:input={(e) => {
+				oninput={(e) => {
 					octet4 = Number.parseInt(e.currentTarget.value, 10);
 					handlePostInput(3)();
 				}}
 				bind:this={inputs[3]}
-				on:keydown={handleInput(3)}
+				onkeydown={handleInput(3)}
 			/>
 			<span>/</span>
 			<input
@@ -242,16 +248,16 @@
 				inputMode={'numeric'}
 				type="text"
 				value={subnet || ''}
-				on:input={(e) => {
+				oninput={(e) => {
 					subnet = Number.parseInt(e.currentTarget.value, 10);
 					handlePostInput(4)();
 				}}
 				bind:this={inputs[4]}
-				on:keydown={handleInput(4)}
+				onkeydown={handleInput(4)}
 			/>
 			<button
 				title="Clear Field"
-				on:click={() => {
+				onclick={() => {
 					octet1 = NaN;
 					octet2 = NaN;
 					octet3 = NaN;

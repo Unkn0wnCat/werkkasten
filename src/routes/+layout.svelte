@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import i18n from '$lib/i18n';
 	import { Voicemail, Info, Settings, Wrench, FolderTree } from 'lucide-svelte';
 	import { onMount } from 'svelte';
@@ -6,18 +8,23 @@
 	import settings from '$lib/settings';
 
 	import '../global.scss';
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
 
-	let ReloadPrompt: any;
+	let { children }: Props = $props();
+
+	let ReloadPrompt: any = $state();
 	onMount(async () => {
 		ReloadPrompt = (await import('../components/ReloadPrompt/ReloadPrompt.svelte')).default;
 	});
 
-	$: {
+	run(() => {
 		if (typeof document !== 'undefined')
 			document?.documentElement.setAttribute('data-theme', $settings.theme);
-	}
+	});
 
-	$: webManifest = pwaInfo ? pwaInfo.webManifest.linkTag : '';
+	let webManifest = $derived(pwaInfo ? pwaInfo.webManifest.linkTag : '');
 </script>
 
 <svelte:head>
@@ -36,9 +43,9 @@
 		<a href="/about" title={$i18n.t('navigation.about')}><Info /></a>
 	</nav>
 	{#if ReloadPrompt}
-		<svelte:component this={ReloadPrompt} />
+		<ReloadPrompt />
 	{/if}
-	<slot />
+	{@render children?.()}
 	<footer>
 		CC-BY-4.0 Kevin Kandlbinder / werkkasten | <a href="https://kevink.dev/legal/about">Imprint</a>
 	</footer>

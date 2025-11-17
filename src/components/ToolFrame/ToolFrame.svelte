@@ -5,8 +5,19 @@
 
 	const { t, language } = $i18n;
 
-	export let tool: string;
-	export let category: string;
+	interface Props {
+		tool: string;
+		category: string;
+		description?: import('svelte').Snippet;
+		children?: import('svelte').Snippet;
+	}
+
+	let {
+		tool,
+		category,
+		description,
+		children
+	}: Props = $props();
 
 	const additionalLinks = index.tools
 		.find((el) => {
@@ -39,7 +50,7 @@
 		</div>
 	</div>
 	<div class="description">
-		<slot name="description">
+		{#if description}{@render description()}{:else}
 			<h1>{t(`tools.${category}.${tool}.name`)}</h1>
 
 			<p>{t(`tools.${category}.${tool}.description`)}</p>
@@ -56,10 +67,10 @@
 					{/each}
 				</ul>
 			{/if}
-		</slot>
+		{/if}
 	</div>
 	<div class="tool">
-		<slot />
+		{@render children?.()}
 	</div>
 </div>
 

@@ -1,22 +1,32 @@
 <script lang="ts">
+	import { run } from 'svelte/legacy';
+
 	import type { PageData } from './$types';
 	import index from '../index.json';
 	import { t } from 'i18next';
 	import { Filter, X } from 'lucide-svelte';
 
 	const toolsBase = index.tools;
-	$: tools = toolsBase;
+	let tools = $derived(toolsBase);
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
 
-	$: if (data.params.category) {
-		tools = tools.filter((tool) => {
-			return tool.category == data.params.category;
-		});
-	}
-	$: if (!data.params.category) {
-		tools = toolsBase;
-	}
+	let { data }: Props = $props();
+
+	run(() => {
+		if (data.params.category) {
+			tools = tools.filter((tool) => {
+				return tool.category == data.params.category;
+			});
+		}
+	});
+	run(() => {
+		if (!data.params.category) {
+			tools = toolsBase;
+		}
+	});
 </script>
 
 <svelte:head>

@@ -4,7 +4,11 @@
 
 	const paragraphs = t('about.paragraphs', { returnObjects: true, defaultValue: [] }) as string[];
 
-	export let data: PageData;
+	interface Props {
+		data: PageData;
+	}
+
+	let { data }: Props = $props();
 </script>
 
 <svelte:head>
